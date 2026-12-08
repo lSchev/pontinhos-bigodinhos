@@ -723,7 +723,7 @@ function App() {
     setPalettes([
       ...palettes,
       {
-        id: Date.now() + 1,
+        id: String(Date.now() + 1),
         name: saveModalName.trim(),
         colors: list,
         groupId: groupId,
@@ -823,7 +823,7 @@ function App() {
   };
 
   /* ---------- BANCADA: lista de compras DMC ---------- */
-  const shopPalette = palettes.find((p) => p.id === shopPaletteId) || palettes[0];
+  const shopPalette = palettes.find((p) => String(p.id) === String(shopPaletteId)) || palettes[0];
 
   const shoppingList = useMemo(() => {
     if (!shopPalette) return [];
@@ -872,7 +872,7 @@ function App() {
   const simTotal = simPtsW * simPtsH;
 
   /* ---------- BANCADA: moodboard ---------- */
-  const moodPalette = palettes.find((p) => p.id === moodPaletteId) || palettes[0];
+  const moodPalette = palettes.find((p) => String(p.id) === String(moodPaletteId)) || palettes[0];
 
   const handleMoodImage = (file) => {
     if (!file) return;
@@ -962,7 +962,7 @@ function App() {
       return;
     }
     if (proj.kind === "mood") {
-      const pal = palettes.find((p) => p.id === d.paletteId) || { name: proj.name, colors: d.colors || [] };
+      const pal = palettes.find((p) => String(p.id) === String(d.paletteId)) || { name: proj.name, colors: d.colors || [] };
       exportMoodboardCore(pal, d.img || null, d.note || "", "moodboard-" + proj.name);
     }
   };
